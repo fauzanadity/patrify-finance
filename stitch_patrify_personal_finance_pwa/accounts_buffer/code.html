@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounts &amp; Buffer — Patrify Finance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#050d09',
+        'on-background': '#f2f5f0',
+        'surface': '#08140e',
+        'on-surface': '#f2f5f0',
+        'surface-container-low': '#0d1d15',
+        'surface-container': '#11241a',
+        'surface-container-high': '#173023',
+        'surface-container-highest': '#1e3d2d',
+        'on-surface-variant': '#9eb0a5',
+        'primary': '#d4ff5e',
+        'on-primary': '#0b1a00',
+        'primary-container': '#233608',
+        'on-primary-container': '#d4ff5e',
+        'secondary': '#9eb0a5',
+        'on-secondary': '#050d09',
+        'outline': '#3b4f43',
+        'outline-variant': '#233329',
+        'category-orange': '#ff944d',
+        'on-category-orange': '#1a0b00',
+        'category-blue': '#4dc3ff',
+        'on-category-blue': '#00141f',
+        'emerald-glow': '#143d27',
+        'success': '#4ade80',
+        'on-success': '#001f0c',
+        'error': '#ff6b6b',
+        'on-error': '#1f0000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .patrify-bg {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(212, 255, 94, 0.11), transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(20, 61, 39, 0.55), transparent 52%),
+        linear-gradient(180deg, #08140e 0%, #050d09 62%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="patrify-bg min-h-[884px] w-full flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md min-h-[884px] flex flex-col px-page-margin pt-section pb-32 gap-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Header -->
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">4-Bucket System</span>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Accounts &amp; Buffer</h1>
+        </div>
+        <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Vault</span>
+          <p class="font-display text-headline-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="headline-md">Rp 980.000</p>
+        </div>
+      </header>
+
+      <!-- 4 Stacked Glass Wallet Cards -->
+      <main class="flex flex-col gap-gutter-lg">
+
+        <!-- Bucket 1: Operasional & Kewajiban (40%) -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container/65 backdrop-blur-xl border border-white/10 p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high/75">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-surface-container-high/80 border border-white/10 flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                  <path d="M3 10h18"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Operasional &amp; Kewajiban</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Termasuk AI Rp 85rb, Kuota Rp 50rb</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-primary-container border border-primary/30 text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+              40%
+            </span>
+          </header>
+
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp 400.000</p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Alokasi utama</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden border border-white/10">
+            <div class="h-full rounded-full bg-primary" style="width: 68%;"></div>
+          </div>
+        </article>
+
+        <!-- Bucket 2: E-Money Parkir -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container/65 backdrop-blur-xl border border-white/10 p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high/75">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-surface-container-high/80 border border-white/10 flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="6" width="18" height="12" rx="3"></rect>
+                  <path d="M7 12h4"></path>
+                  <circle cx="16.5" cy="12" r="1.25" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">E-Money Parkir</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">QRIS &amp; Tap Kartu Harian</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+              Aktif
+            </span>
+          </header>
+
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp 80.000</p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">80% tersisa</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden border border-white/10">
+            <div class="h-full rounded-full bg-category-blue" style="width: 80%;"></div>
+          </div>
+        </article>
+
+        <!-- Bucket 3: Income Buffer / Dana Cadangan (30%) -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container/65 backdrop-blur-xl border border-white/10 p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high/75">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-surface-container-high/80 border border-white/10 flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s7-3.5 7-9.5V5.5L12 3 5 5.5v6c0 6 7 9.5 7 9.5z"></path>
+                  <path d="m9.5 12 1.75 1.75L15 10"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Income Buffer / Dana Cadangan</h2>
+                <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Penyangga pemasukan tidak tetap</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-primary-container border border-primary/30 text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+              30%
+            </span>
+          </header>
+
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp 300.000</p>
+            <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Buffer Aman</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden border border-white/10">
+            <div class="h-full rounded-full bg-primary" style="width: 100%;"></div>
+          </div>
+        </article>
+
+        <!-- Bucket 4: Wishlist Tabungan: Laptop / Sepatu (20%) -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container/65 backdrop-blur-xl border border-white/10 p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high/75">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-surface-container-high/80 border border-white/10 flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="11" rx="2"></rect>
+                  <path d="M2 19h20"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Wishlist Tabungan: Laptop / Sepatu</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Target Rp 1.500.000</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+              20%
+            </span>
+          </header>
+
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp 200.000</p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">13% tercapai</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden border border-white/10">
+            <div class="h-full rounded-full bg-category-orange" style="width: 24%;"></div>
+          </div>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Floating Pill-Shaped Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-50 rounded-full bg-surface-container-high/85 backdrop-blur-2xl border border-white/10 px-gutter-md py-gutter-sm shadow-2xl">
+      <ul class="grid grid-cols-4 items-center gap-gutter-xs">
+        <li class="flex justify-center">
+          <a href="../home-dashboard/HomeDashboard.html" aria-label="Home Dashboard" class="inline-flex items-center justify-center w-12 h-11 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="../accounts-buffer/AccountsBuffer.html" aria-current="page" aria-label="Accounts &amp; Buffer" class="inline-flex items-center justify-center w-12 h-11 rounded-full bg-surface-container-highest text-primary transition-colors duration-state-change ease-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="13" rx="3"></rect>
+              <path d="M16 12.5h5"></path>
+              <circle cx="16.5" cy="12.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="../ai-chat-logger/AIChatLogger.html" aria-label="AI Chat Logger" class="inline-flex items-center justify-center w-14 h-11 rounded-full bg-primary text-on-primary shadow-lg transition-transform duration-state-change ease-state-change hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+            </svg>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="../bill-planner/BillPlanner.html" aria-label="Bill Planner" class="inline-flex items-center justify-center w-12 h-11 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+              <path d="M8 3v4M16 3v4M3 10h18"></path>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>
