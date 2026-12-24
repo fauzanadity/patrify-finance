@@ -113,8 +113,9 @@ export function BillModal({ open, onClose, editingBill }: BillModalProps) {
             <input
               id="bill-amount"
               type="number"
-              min={500}
-              step={1000}
+              inputMode="numeric"
+              min={1}
+              step={1}
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}

@@ -66,7 +66,7 @@ export function WalletModal({ open, onClose, editingWallet }: WalletModalProps) 
     const parsedBalance = Math.max(0, parseInt(balance.replace(/\D/g, ''), 10) || 0);
     const parsedTarget =
       hasWishlist && wishlistTarget.trim()
-        ? Math.max(1000, parseInt(wishlistTarget.replace(/\D/g, ''), 10) || 0)
+        ? Math.max(1, parseInt(wishlistTarget.replace(/\D/g, ''), 10) || 0)
         : null;
 
     const payload: Omit<WalletItem, 'id'> = {
@@ -139,8 +139,9 @@ export function WalletModal({ open, onClose, editingWallet }: WalletModalProps) 
             <input
               id="wallet-balance"
               type="number"
+              inputMode="numeric"
               min={0}
-              step={1000}
+              step={1}
               value={balance}
               onChange={(e) => setBalance(e.target.value)}
               className="w-full rounded-[14px] bg-surface-container-low border border-white/10 px-3.5 py-2.5 text-[14px] text-on-surface tabular-nums focus:outline-none focus:border-primary/60 patrify-transition"
@@ -220,8 +221,9 @@ export function WalletModal({ open, onClose, editingWallet }: WalletModalProps) 
               <input
                 id="wallet-target"
                 type="number"
-                min={10000}
-                step={10000}
+                inputMode="numeric"
+                min={1}
+                step={1}
                 value={wishlistTarget}
                 onChange={(e) => setWishlistTarget(e.target.value)}
                 placeholder="Misal: 1500000"

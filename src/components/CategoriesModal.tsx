@@ -113,8 +113,9 @@ export function CategoriesModal({ open, onClose }: CategoriesModalProps) {
               <input
                 id="cat-budget"
                 type="number"
+                inputMode="numeric"
                 min={0}
-                step={10000}
+                step={1}
                 value={monthlyBudget}
                 onChange={(e) => setMonthlyBudget(e.target.value)}
                 placeholder="Misal: 250000"

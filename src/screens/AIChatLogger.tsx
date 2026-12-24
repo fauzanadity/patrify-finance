@@ -583,8 +583,9 @@ export function AIChatLogger() {
                           />
                           <input
                             type="number"
-                            min={500}
-                            step={500}
+                            inputMode="numeric"
+                            min={1}
+                            step={1}
                             value={editDraft.amount}
                             onChange={(e) =>
                               setEditDraft({
